@@ -7,6 +7,7 @@ import { MedicalCase } from "@/types/case";
 import { format } from "date-fns";
 import { Briefcase, CheckCircle, FileEdit, Search } from "lucide-react";
 import { Link } from "react-router-dom";
+import { typography, componentSpacing, cardLayouts } from "@/lib/design-system";
 
 interface StatCardProps {
   title: string;
@@ -24,19 +25,19 @@ export function StatCard({
   className,
 }: StatCardProps) {
   return (
-    <Card className={cn("hover:shadow-md transition-shadow", className)}>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
+    <Card className={cn("hover:shadow-md transition-all duration-200 hover:scale-[1.02]", className)}>
+      <CardHeader className={cn("flex flex-row items-center justify-between", cardLayouts.headerPadding.sm, "pb-2 sm:pb-3")}>
+        <CardTitle className={cn(typography.label, "text-muted-foreground")}>
           {title}
         </CardTitle>
-        <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+        <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
           {icon}
         </div>
       </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
+      <CardContent className={cardLayouts.contentPadding.sm}>
+        <div className={cn("font-bold", typography.display.xs)}>{value}</div>
         {description && (
-          <p className="text-xs text-muted-foreground mt-1">{description}</p>
+          <p className={cn("mt-1 sm:mt-1.5", typography.caption)}>{description}</p>
         )}
       </CardContent>
     </Card>
@@ -48,7 +49,7 @@ export function ActiveCasesWidget() {
     <StatCard
       title="Active Cases"
       value="0" 
-      icon={<Briefcase className="h-4 w-4 text-muted-foreground" />}
+      icon={<Briefcase className={cn(componentSpacing.icon.sm, "text-muted-foreground")} />}
       description="Currently ongoing cases"
     />
   );
@@ -59,7 +60,7 @@ export function CompletedWidget() {
     <StatCard
       title="Completed Cases"
       value="0" 
-      icon={<CheckCircle className="h-4 w-4 text-muted-foreground" />}
+      icon={<CheckCircle className={cn(componentSpacing.icon.sm, "text-muted-foreground")} />}
       description="Successfully closed cases"
     />
   );
@@ -70,7 +71,7 @@ export function DraftsWidget() {
     <StatCard
       title="Drafts"
       value="0" 
-      icon={<FileEdit className="h-4 w-4 text-muted-foreground" />}
+      icon={<FileEdit className={cn(componentSpacing.icon.sm, "text-muted-foreground")} />}
       description="Cases saved as drafts"
     />
   );
@@ -89,34 +90,33 @@ export function QuickStartPanel() {
       <CardHeader>
         <CardTitle>Quick Start</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className={cn(cardLayouts.contentPadding.md, "space-y-5 sm:space-y-6")}>
         <Link to="/cases/new" className="block">
-          <Button size="lg" className="w-full text-lg py-6 shadow-md hover:shadow-lg transition-shadow">
+          <Button size="lg" className="w-full text-base sm:text-lg py-5 sm:py-6 shadow-md hover:shadow-lg transition-all duration-200">
             + New Clinical Case
           </Button>
         </Link>
 
         <div>
-          <h3 className="text-md font-semibold mb-3 text-foreground">Resume Drafts</h3>
+          <h3 className={cn(typography.heading.h5, "mb-3 sm:mb-4 text-foreground")}>Resume Drafts</h3>
           {draftCases.length > 0 ? (
-            <div className="space-y-4">
+            <div className={cardLayouts.stack.md}>
               {draftCases.map((draft) => (
                 <Link to={`/cases/new?draftId=${draft.id}`} key={draft.id} className="block hover:no-underline">
-                  <Card className="hover:shadow-md transition-shadow bg-background/50 hover:bg-background/80">
-                    <CardContent className="p-4">
+                  <Card className="hover:shadow-md transition-all duration-200 hover:scale-[1.01] bg-background/50 hover:bg-background/80">
+                    <CardContent className={cardLayouts.padding.sm}>
                       <div className="flex justify-between items-center mb-2">
-                        <p className="text-sm font-medium text-foreground">{draft.title}</p>
-                        {/* Optional: Add an icon or action here, e.g., a resume button or delete icon */}
+                        <p className={cn(typography.body.base, "font-medium text-foreground")}>{draft.title}</p>
                       </div>
-                      <Progress value={draft.progress} className="h-2 mb-1" />
-                      <p className="text-xs text-muted-foreground">{draft.currentStep}</p>
+                      <Progress value={draft.progress} className="h-2 mb-1.5" />
+                      <p className={typography.caption}>{draft.currentStep}</p>
                     </CardContent>
                   </Card>
                 </Link>
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground text-center py-4">
+            <p className={cn(typography.body.sm, "text-muted-foreground text-center py-4")}>
               No draft cases to resume. Start a new case to see it here.
             </p>
           )}
@@ -141,18 +141,17 @@ export function RecentActivity() {
       </CardHeader>
       <CardContent>
         {activityItems.length > 0 ? (
-          <ul className="space-y-4">
+          <ul className={cardLayouts.stack.md}>
             {activityItems.map((item) => (
-              <li key={item.id} className="flex items-center space-x-3">
+              <li key={item.id} className="flex items-center gap-3">
                 <div className="flex-shrink-0">
-                  {/* Placeholder for an icon, e.g., based on activity type */}
-                  <span className="text-sm text-muted-foreground">●</span>
+                  <span className={cn(typography.body.sm, "text-muted-foreground")}>●</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">
+                  <p className={cn(typography.body.sm, "font-medium text-foreground truncate")}>
                     {item.description}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className={typography.caption}>
                     {item.time}
                   </p>
                 </div>
@@ -160,7 +159,7 @@ export function RecentActivity() {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-muted-foreground">No recent activity yet.</p>
+          <p className={cn(typography.body.sm, "text-muted-foreground")}>No recent activity yet.</p>
         )}
       </CardContent>
     </Card>
@@ -187,9 +186,9 @@ export function RecentCasesList({ cases }: RecentCasesListProps) {
 
   return (
     <Card className="border-border shadow-md transition-all duration-200 hover:shadow-lg">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-lg font-semibold">Recent Cases</CardTitle>
-        <CardDescription>Your most recently updated cases</CardDescription>
+      <CardHeader className={cn(cardLayouts.headerPadding.md, "pb-3 sm:pb-4")}>
+        <CardTitle className={typography.heading.h4}>Recent Cases</CardTitle>
+        <CardDescription className={typography.body.sm}>Your most recently updated cases</CardDescription>
       </CardHeader>
       <CardContent className="p-0">
         <div className="divide-y divide-border">
@@ -197,25 +196,25 @@ export function RecentCasesList({ cases }: RecentCasesListProps) {
             <Link
               key={medCase.id}
               to={`/cases/${medCase.id}`}
-              className="block hover:bg-muted/50 px-6 py-4 transition-colors"
+              className="block hover:bg-muted/50 px-4 sm:px-5 lg:px-6 py-3 sm:py-4 transition-colors"
             >
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="font-medium text-primary">{medCase.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <h3 className={cn(typography.body.base, "font-medium text-primary")}>{medCase.title}</h3>
+                  <p className={cn(typography.body.sm, "text-muted-foreground mt-1")}>
                     {medCase.patient.name}, {medCase.patient.age} y/o{" "}
                     {medCase.patient.gender}
                   </p>
                 </div>
-                <div className="text-sm text-muted-foreground">
+                <div className={cn(typography.body.sm, "text-muted-foreground")}>
                   {format(new Date(medCase.updatedAt), "MMM d, yyyy")}
                 </div>
               </div>
-              <div className="flex gap-2 mt-2 flex-wrap">
+              <div className="flex gap-1.5 sm:gap-2 mt-2 flex-wrap">
                 {medCase.tags.map((tag) => (
                   <span
                     key={tag.id}
-                    className="inline-flex items-center px-2 py-1 rounded-full text-xs"
+                    className="inline-flex items-center px-2.5 py-1 rounded-full text-xs sm:text-sm transition-all duration-200 hover:scale-105"
                     style={{
                       backgroundColor: `${tag.color}20`,
                       color: tag.color,
@@ -237,12 +236,12 @@ export function SearchBar() {
   return (
     <div className="relative w-full">
       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <Search className="h-5 w-5 text-muted-foreground" />
+        <Search className={cn(componentSpacing.icon.md, "text-muted-foreground")} />
       </div>
       <Input
         type="search"
         placeholder="Search case titles and chief complaints..."
-        className="pl-10 pr-4 py-2 w-full" // Added padding for the icon and some general styling
+        className="pl-10 pr-4 py-2 h-10 sm:h-11 text-sm sm:text-base w-full"
       />
     </div>
   );

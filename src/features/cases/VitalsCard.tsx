@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Thermometer, HeartPulse, Activity, Wind, Gauge } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { typography, componentSpacing, cardLayouts } from "@/lib/design-system";
 
 interface VitalSignProps {
   label: string;
@@ -49,13 +50,13 @@ const VitalSign = memo<VitalSignProps>(({
   };
 
   return (
-    <div className="flex items-center space-x-2 mb-3">
-      <div className="h-8 w-8 rounded-full bg-medical-100 flex items-center justify-center text-medical-600 flex-shrink-0">
+    <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+      <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-medical-100 flex items-center justify-center text-medical-600 flex-shrink-0">
         {icon}
       </div>
       <div className="flex-grow">
-        <Label htmlFor={id} className="text-xs text-medical-600">{label}</Label>
-        <div className="flex items-center">
+        <Label htmlFor={id} className={cn(typography.label, "text-medical-600")}>{label}</Label>
+        <div className="flex items-center gap-1">
           <Input
             id={id}
             type={type}
@@ -64,16 +65,16 @@ const VitalSign = memo<VitalSignProps>(({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             className={cn(
-              "h-8 px-2 py-1 text-sm border-medical-200 transition-colors",
+              "h-8 sm:h-9 px-2 sm:px-3 py-1 sm:py-1.5 text-sm sm:text-base border-medical-200 transition-colors",
               normalRange && value && !isNaN(Number(value)) && getStatusColor()
             )}
             placeholder="--"
             aria-describedby={normalRange ? `${id}-range` : undefined}
           />
-          <span className="text-xs text-medical-500 ml-1">{unit}</span>
+          <span className={cn(typography.body.sm, "text-medical-500")}>{unit}</span>
         </div>
         {normalRange && (
-          <div id={`${id}-range`} className="text-xs text-muted-foreground mt-1">
+          <div id={`${id}-range`} className={cn(typography.caption, "mt-1")}>
             Normal: {normalRange.min}-{normalRange.max} {unit}
           </div>
         )}
@@ -101,11 +102,11 @@ export function VitalsCard({ onVitalsChange, initialVitals = {} }: VitalsCardPro
   }, [vitals, onVitalsChange]);
 
   return (
-    <Card className="border-medical-200 shadow-sm">
-      <CardHeader className="pb-2 pt-4 px-4 bg-medical-50/70">
-        <CardTitle className="text-sm font-medium text-medical-800">Vital Signs</CardTitle>
+    <Card className="border-medical-200 shadow-sm hover:shadow-md transition-shadow duration-200">
+      <CardHeader className={cn(cardLayouts.headerPadding.sm, "bg-medical-50/70")}>
+        <CardTitle className={cn(typography.heading.h5, "text-medical-800")}>Vital Signs</CardTitle>
       </CardHeader>
-      <CardContent className="p-4 space-y-1">
+      <CardContent className={cn(cardLayouts.contentPadding.sm, cardLayouts.stack.xs)}>
         <VitalSign
           id="temperature"
           label="Temperature"
@@ -115,7 +116,7 @@ export function VitalsCard({ onVitalsChange, initialVitals = {} }: VitalsCardPro
           min={30}
           max={45}
           normalRange={{ min: 36.5, max: 37.5 }}
-          icon={<Thermometer className="h-4 w-4" />}
+          icon={<Thermometer className={componentSpacing.icon.sm} />}
           onChange={(value) => handleVitalChange("temperature", value)}
         />
         <VitalSign
@@ -127,7 +128,7 @@ export function VitalsCard({ onVitalsChange, initialVitals = {} }: VitalsCardPro
           min={30}
           max={200}
           normalRange={{ min: 60, max: 100 }}
-          icon={<HeartPulse className="h-4 w-4" />}
+          icon={<HeartPulse className={componentSpacing.icon.sm} />}
           onChange={(value) => handleVitalChange("heartRate", value)}
         />
         <VitalSign
@@ -135,7 +136,7 @@ export function VitalsCard({ onVitalsChange, initialVitals = {} }: VitalsCardPro
           label="Blood Pressure"
           value={vitals.bloodPressure || ""}
           unit="mmHg"
-          icon={<Activity className="h-4 w-4" />}
+          icon={<Activity className={componentSpacing.icon.sm} />}
           onChange={(value) => handleVitalChange("bloodPressure", value)}
         />
         <VitalSign
@@ -147,7 +148,7 @@ export function VitalsCard({ onVitalsChange, initialVitals = {} }: VitalsCardPro
           min={5}
           max={50}
           normalRange={{ min: 12, max: 20 }}
-          icon={<Wind className="h-4 w-4" />}
+          icon={<Wind className={componentSpacing.icon.sm} />}
           onChange={(value) => handleVitalChange("respiratoryRate", value)}
         />
         <VitalSign
@@ -159,7 +160,7 @@ export function VitalsCard({ onVitalsChange, initialVitals = {} }: VitalsCardPro
           min={70}
           max={100}
           normalRange={{ min: 95, max: 100 }}
-          icon={<Gauge className="h-4 w-4" />}
+          icon={<Gauge className={componentSpacing.icon.sm} />}
           onChange={(value) => handleVitalChange("oxygenSaturation", value)}
         />
       </CardContent>

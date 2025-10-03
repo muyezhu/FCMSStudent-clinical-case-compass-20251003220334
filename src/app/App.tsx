@@ -15,9 +15,10 @@ import CreateCaseFlow from "../pages/CreateCaseFlow";
 import Auth from "@/pages/Auth";
 import NotFound from "@/pages/NotFound";
 import { PrivateRoute } from "@/features/auth/PrivateRoute";
-import { useEffect } from "react";
+import React, { useEffect, Suspense } from "react";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
+const DesignSystemShowcase = React.lazy(() => import("@/pages/DesignSystemShowcase"));
 
 // Configure NProgress
 NProgress.configure({
@@ -110,6 +111,16 @@ const App = () => {
                           <CaseDetail />
                         </AppLayout>
                       </PrivateRoute>
+                    } 
+                  />
+                  <Route 
+                    path="/design-system" 
+                    element={
+                      <AppLayout>
+                        <Suspense fallback={<div>Loading...</div>}>
+                          <DesignSystemShowcase />
+                        </Suspense>
+                      </AppLayout>
                     } 
                   />
                   <Route path="*" element={<NotFound />} />

@@ -1,5 +1,5 @@
 
-import { Sidebar } from "./Sidebar";
+import { Sidebar } from "@/components/navigation/Sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Menu, Moon, Sun } from "lucide-react";

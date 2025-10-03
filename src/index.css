@@ -113,4 +113,50 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  /* Responsive text utilities */
+  .text-responsive-xs {
+    @apply text-xs sm:text-sm;
+  }
+  
+  .text-responsive-sm {
+    @apply text-sm sm:text-base;
+  }
+  
+  .text-responsive-base {
+    @apply text-base sm:text-lg;
+  }
+  
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+  
+  .text-responsive-xl {
+    @apply text-xl sm:text-2xl lg:text-3xl;
+  }
+
+  /* Responsive spacing utilities */
+  .p-responsive-sm {
+    @apply p-2 sm:p-3 lg:p-4;
+  }
+  
+  .p-responsive-md {
+    @apply p-3 sm:p-4 lg:p-5;
+  }
+  
+  .p-responsive-lg {
+    @apply p-4 sm:p-5 lg:p-6;
+  }
+
+  .gap-responsive-sm {
+    @apply gap-2 sm:gap-3;
+  }
+  
+  .gap-responsive-md {
+    @apply gap-3 sm:gap-4 lg:gap-5;
+  }
+  
+  .gap-responsive-lg {
+    @apply gap-4 sm:gap-5 lg:gap-6;
+  }
 }
