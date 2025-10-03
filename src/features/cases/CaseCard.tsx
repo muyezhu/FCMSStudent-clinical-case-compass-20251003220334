@@ -26,7 +26,7 @@ function TagPill({ tag }: { tag: MedicalCase["tags"][number] }) {
   return (
     <span
       key={tag.id}
-      className="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+      className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium"
       style={{
         backgroundColor: `${tag.color}20`, // subtle tint
         color: tag.color,
@@ -65,50 +65,53 @@ export const CaseCard: React.FC<CaseCardProps> = memo(
     return (
       <Card
         className={cn(
-          "flex h-full flex-col transition-all duration-200 hover:scale-[1.02] hover:shadow-lg",
+          "flex h-full flex-col border border-medical-100/70 shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-md",
           className,
         )}
       >
         {/* — Header — */}
-        <CardHeader className="flex-shrink-0 pb-3">
-          <div className="flex items-start justify-between gap-3">
-            <CardTitle className="line-clamp-2 text-lg leading-tight" title={medicalCase.title}>
+        <CardHeader className="flex-shrink-0 space-y-3 px-6 pb-4 sm:space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <CardTitle
+              className="line-clamp-2 !text-lg leading-tight tracking-tight sm:!text-xl lg:!text-2xl"
+              title={medicalCase.title}
+            >
               {medicalCase.title}
             </CardTitle>
             <time
               dateTime={new Date(medicalCase.createdAt).toISOString()}
-              className="flex-shrink-0 whitespace-nowrap text-xs text-muted-foreground"
+              className="flex-shrink-0 whitespace-nowrap text-xs text-muted-foreground sm:text-sm"
             >
               {createdDate}
             </time>
           </div>
 
-          <div className="mt-1 flex items-center text-sm text-muted-foreground">
-            <User className="mr-2 h-4 w-4 flex-shrink-0" aria-hidden />
+          <div className="flex items-center gap-2 text-sm text-muted-foreground sm:text-base">
+            <User className="h-4 w-4 flex-shrink-0" aria-hidden />
             {medicalCase.patient.name}, {medicalCase.patient.age} y/o {medicalCase.patient.gender}
           </div>
         </CardHeader>
 
         {/* — Body — */}
-        <CardContent className="flex flex-1 flex-col">
-          <div className="flex-1 space-y-3">
+        <CardContent className="flex flex-1 flex-col gap-6 border-t border-medical-100/70 px-6 pb-6 pt-6 sm:gap-7">
+          <div className="flex-1 space-y-4">
             {/* Chief complaint */}
-            <section>
-              <h4 className="mb-1 flex items-center text-sm font-medium text-primary">
-                <Clipboard className="mr-2 h-4 w-4 flex-shrink-0" aria-hidden /> Chief Complaint
+            <section className="space-y-2">
+              <h4 className="flex items-center gap-2 text-sm font-semibold text-primary sm:text-base">
+                <Clipboard className="h-4 w-4 flex-shrink-0" aria-hidden /> Chief Complaint
               </h4>
-              <p className="line-clamp-2 text-sm text-muted-foreground" title={medicalCase.chiefComplaint}>
+              <p className="line-clamp-2 text-sm text-muted-foreground sm:text-base" title={medicalCase.chiefComplaint}>
                 {medicalCase.chiefComplaint}
               </p>
             </section>
 
             {/* Diagnosis */}
             {primaryDx && (
-              <section>
-                <h4 className="mb-1 flex items-center text-sm font-medium text-primary">
-                  <Stethoscope className="mr-2 h-4 w-4 flex-shrink-0" aria-hidden /> Diagnosis
+              <section className="space-y-2">
+                <h4 className="flex items-center gap-2 text-sm font-semibold text-primary sm:text-base">
+                  <Stethoscope className="h-4 w-4 flex-shrink-0" aria-hidden /> Diagnosis
                 </h4>
-                <p className="line-clamp-2 text-sm text-muted-foreground" title={primaryDx.name}>
+                <p className="line-clamp-2 text-sm text-muted-foreground sm:text-base" title={primaryDx.name}>
                   {primaryDx.name}
                   {primaryDx.status !== "confirmed" && (
                     <span className="ml-1 text-xs">({primaryDx.status})</span>
@@ -119,22 +122,22 @@ export const CaseCard: React.FC<CaseCardProps> = memo(
           </div>
 
           {/* Tags & action */}
-          <footer className="mt-4 border-t border-medical-100 pt-3">
-            <h4 className="mb-1 flex items-center text-sm font-medium text-primary">
-              <Tag className="mr-2 h-4 w-4 flex-shrink-0" aria-hidden /> Tags
+          <footer className="space-y-3 border-t border-dashed border-medical-100/70 pt-4 sm:space-y-4">
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-primary sm:text-base">
+              <Tag className="h-4 w-4 flex-shrink-0" aria-hidden /> Tags
             </h4>
-            <div className="mb-3 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               {visibleTags.map((tag) => (
                 <TagPill key={tag.id} tag={tag} />
               ))}
               {hiddenTagCount > 0 && (
-                <span className="inline-flex items-center rounded-full bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
+                <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                   +{hiddenTagCount}
                 </span>
               )}
             </div>
             <div className="flex justify-end">
-              <Button asChild size="sm" variant="outline">
+              <Button asChild size="sm" variant="outline" className="px-4">
                 <Link to={`/cases/${medicalCase.id}`}>View Details</Link>
               </Button>
             </div>

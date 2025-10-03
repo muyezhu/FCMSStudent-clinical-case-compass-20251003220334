@@ -5,7 +5,6 @@ import { Plus, Search, Filter, Grid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { getCases } from "@/lib/api/cases";
 import { CaseCard } from "@/features/cases/CaseCard";
@@ -41,34 +40,42 @@ const Cases = () => {
   }
 
   return (
-    <div className="container mx-auto p-4">
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-bold">Cases</h1>
+    <div className="container mx-auto px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">Cases</h1>
         <Link to="/cases/new">
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
+          <Button size="lg" className="gap-2 px-5">
+            <Plus className="h-4 w-4" />
             Add Case
           </Button>
         </Link>
       </div>
 
-      <div className="flex items-center space-x-4 mb-4">
+      <div className="mb-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-center">
         <Input
           type="text"
           placeholder="Search cases..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
+          className="h-11"
         />
-        <Button variant="outline">
-          <Search className="mr-2 h-4 w-4" />
+        <Button variant="outline" className="gap-2 sm:w-auto">
+          <Search className="h-4 w-4" />
           Search
         </Button>
-        <Button variant="ghost">
-          <Filter className="mr-2 h-4 w-4" />
+        <Button variant="ghost" className="gap-2 sm:w-auto">
+          <Filter className="h-4 w-4" />
           Filter
         </Button>
-        <Button variant="ghost" onClick={() => setViewMode(viewMode === "grid" ? "list" : "grid")}>
+        <Button
+          variant="ghost"
+          onClick={() => setViewMode(viewMode === "grid" ? "list" : "grid")}
+          className="gap-2 sm:justify-self-end"
+        >
           {viewMode === "grid" ? <List className="h-4 w-4" /> : <Grid className="h-4 w-4" />}
+          <span className="text-sm font-medium text-muted-foreground">
+            {viewMode === "grid" ? "List" : "Grid"} view
+          </span>
         </Button>
       </div>
 
@@ -82,7 +89,13 @@ const Cases = () => {
           </CardContent>
         </Card>
       ) : (
-        <div className={viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" : ""}>
+        <div
+          className={
+            viewMode === "grid"
+              ? "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+              : "space-y-4"
+          }
+        >
           {viewMode === "grid" ? (
             filteredCases.map((caseItem) => (
               <CaseCard key={caseItem.id} medicalCase={caseItem} />
